@@ -549,7 +549,10 @@
     navbar: document.getElementById('navbar'),
     intro: document.getElementById('introModal'),
     introOk: document.getElementById('introOk'),
-    introBtn: document.getElementById('introBtn')
+    introBtn: document.getElementById('introBtn'),
+    about: document.getElementById('aboutModal'),
+    aboutClose: document.getElementById('aboutClose'),
+    aboutShowIntro: document.getElementById('aboutShowIntro')
   };
 
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
@@ -758,6 +761,9 @@
     try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
   }
 
+  function openAbout() { el.about.hidden = false; lockScroll(true); }
+  function closeAbout() { el.about.hidden = true; lockScroll(false); }
+
   function clearAll() {
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = { cur: 0, answers: {} };
@@ -776,7 +782,10 @@
   el.confirmClear.addEventListener('click', clearAll);
   el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
   el.introOk.addEventListener('click', closeIntro);
-  el.introBtn.addEventListener('click', openIntro);
+  el.introBtn.addEventListener('click', openAbout);
+  el.aboutClose.addEventListener('click', closeAbout);
+  el.aboutShowIntro.addEventListener('click', function () { closeAbout(); openIntro(); });
+  el.about.addEventListener('click', function (e) { if (e.target === el.about) closeAbout(); });
   el.intro.addEventListener('click', function (e) {
     if (e.target === el.intro) closeIntro();
   });
@@ -784,6 +793,10 @@
   document.addEventListener('keydown', function (e) {
     if (!el.intro.hidden) {
       if (e.key === 'Escape') closeIntro();
+      return;
+    }
+    if (!el.about.hidden) {
+      if (e.key === 'Escape') closeAbout();
       return;
     }
     if (e.key === 'Escape') closeModal();
