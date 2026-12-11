@@ -522,6 +522,7 @@
 ];
 
   var KEY = 'histology-mcq-v1';
+  var INTRO_KEY = 'histology-mcq-intro-v1';
   var state = { cur: 0, answers: {} };
 
   var el = {
@@ -545,7 +546,10 @@
     cancelClear: document.getElementById('cancelClear'),
     confirmClear: document.getElementById('confirmClear'),
     toast: document.getElementById('toast'),
-    navbar: document.getElementById('navbar')
+    navbar: document.getElementById('navbar'),
+    intro: document.getElementById('introModal'),
+    introOk: document.getElementById('introOk'),
+    introBtn: document.getElementById('introBtn')
   };
 
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
@@ -731,8 +735,28 @@
     toastTimer = setTimeout(function () { el.toast.hidden = true; }, 2200);
   }
 
-  function openModal() { el.modal.hidden = false; }
-  function closeModal() { el.modal.hidden = true; }
+  function lockScroll(on) {
+    document.body.classList.toggle('is-locked', on);
+  }
+
+  function openModal() { el.modal.hidden = false; lockScroll(true); }
+  function closeModal() { el.modal.hidden = true; lockScroll(false); }
+
+  function introSeen() {
+    try { return localStorage.getItem(INTRO_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function openIntro() {
+    el.intro.hidden = false;
+    lockScroll(true);
+    if (el.introOk && el.introOk.focus) el.introOk.focus();
+  }
+
+  function closeIntro() {
+    el.intro.hidden = true;
+    lockScroll(false);
+    try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+  }
 
   function clearAll() {
     try { localStorage.removeItem(KEY); } catch (e) {}
@@ -751,7 +775,17 @@
   el.cancelClear.addEventListener('click', closeModal);
   el.confirmClear.addEventListener('click', clearAll);
   el.modal.addEventListener('click', function (e) { if (e.target === el.modal) closeModal(); });
+  el.introOk.addEventListener('click', closeIntro);
+  el.introBtn.addEventListener('click', openIntro);
+  el.intro.addEventListener('click', function (e) {
+    if (e.target === el.intro) closeIntro();
+  });
+
   document.addEventListener('keydown', function (e) {
+    if (!el.intro.hidden) {
+      if (e.key === 'Escape') closeIntro();
+      return;
+    }
     if (e.key === 'Escape') closeModal();
     if (el.modal.hidden && el.mistakesView.hidden) {
       if (e.key === 'ArrowLeft') goTo(state.cur + 1);
@@ -762,4 +796,5 @@
   load();
   renderQuiz();
   renderMistakes();
+  if (!introSeen()) openIntro();
 })();

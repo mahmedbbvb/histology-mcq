@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f766e">
 <title>مراجعة الهستولوجي — أسئلة بالصور</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -32,6 +32,8 @@
     <p class="feedback" id="feedback" aria-live="polite"></p>
     <div class="pagefoot">
       <button id="clearBtn" type="button" class="link-btn">مسح البيانات</button>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      <button id="introBtn" type="button" class="link-btn">عن التطبيق</button>
     </div>
   </section>
 
@@ -59,7 +61,18 @@
     </div>
   </div>
 </div>
+<div class="modal intro-modal" id="introModal" hidden>
+  <div class="modal-card intro-card" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <h2 id="introTitle">قبل ما تدخل</h2>
+    <p class="intro-line">التطبيق ده مش مجاني.</p>
+    <p class="intro-line">تكلفة الاستخدام: دعوة واحدة صادقة إن محمد راضي ينجح.</p>
+    <p class="intro-line">مفيش كارت ولا فلوس ولا اشتراك، إحنا بنقبل دعوة بس.</p>
+    <p class="intro-line">والموضوع مش هزار، الفاينل قرب.</p>
+    <p class="intro-highlight">وصلي على النبي ﷺ</p>
+    <button id="introOk" type="button" class="nav-btn primary intro-ok">دعيتلك، يلا ندخل</button>
+  </div>
+</div>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
