@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>مراجعة الهستولوجي — أسئلة بالصور</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <h1 class="brand">مراجعة الهستولوجي</h1>
+    <div class="tabs">
+      <button class="tab is-active" id="tabQuiz" type="button">الأسئلة</button>
+      <button class="tab" id="tabMistakes" type="button">الأخطاء <span class="badge" id="mistakeBadge">0</span></button>
+    </div>
+  </div>
+  <div class="meta">
+    <span id="counter">السؤال 1 من 1</span>
+    <span id="answeredCount" class="muted">0 مُجاب</span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+  <section id="quizView">
+    <figure class="image-card">
+      <img id="qImage" src="" alt="صورة مجهرية" decoding="async">
+    </figure>
+    <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="pagefoot">
+      <button id="clearBtn" type="button" class="link-btn">مسح البيانات</button>
+    </div>
+  </section>
+
+  <section id="mistakesView" hidden>
+    <div class="mistakes-head">
+      <h2>الأخطاء</h2>
+      <p id="mistakesSummary" class="muted"></p>
+    </div>
+    <div id="mistakesList" class="mistakes-list"></div>
+  </section>
+</main>
+
+<nav class="navbar" id="navbar">
+  <button id="prevBtn" type="button" class="nav-btn">السابق</button>
+  <button id="nextBtn" type="button" class="nav-btn primary">التالي</button>
+</nav>
+
+<div class="modal" id="clearModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">مسح كل البيانات؟</h2>
+    <p>سيتم حذف كل إجاباتك وتقدمك من هذا الجهاز. لا يمكن التراجع عن ذلك.</p>
+    <div class="modal-actions">
+      <button id="cancelClear" type="button" class="nav-btn">إلغاء</button>
+      <button id="confirmClear" type="button" class="nav-btn danger">مسح كل شيء</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
