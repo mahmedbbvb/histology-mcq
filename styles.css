@@ -159,3 +159,7 @@ body.is-locked{overflow:hidden}
 }
 .intro-card .intro-highlight .saw{height:1.4em; width:auto; vertical-align:-0.2em; margin-inline-start:3px}
 .intro-ok{width:100%; padding:14px 10px; font-size:15.5px; border-radius:13px}
+
+/* ---------- link back to the subject hub ---------- */
+.foot-btn.hub{color:var(--accent); border-color:#a7f3d0; background:#ecfdf5; text-decoration:none}
+.foot-btn.hub:active{background:#d1fae5}
